@@ -144,6 +144,9 @@ footer .logo{color:#fff;font-size:1.4rem}
 .doi-link:hover,.doi-link:focus-visible{text-decoration-color:currentColor}
 .doi-link span{margin-left:.3em;display:inline-block;text-decoration:none}
 .doi-missing{color:var(--dim)}
+@media(min-width:761px){
+ .row:has(.project-info){grid-template-columns:10rem minmax(0,1fr) 24px}
+}
 .project-info{display:grid;grid-template-columns:1fr 1.2fr 1.22fr 1fr;gap:12px 18px;max-width:860px;margin-top:15px;line-height:1.6;font-size:.96rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .project-info>span{display:grid;align-content:start;gap:2px}
 .project-label{font-size:.88rem;color:var(--dim);font-weight:500}
@@ -220,7 +223,6 @@ dd a,.text-button{color:var(--blue);text-align:left;text-decoration:underline;te
 #detail-title{font-size:clamp(1.35rem,2vw,1.72rem);line-height:1.34;letter-spacing:-.025em;text-wrap:balance}
 .facts dd{text-wrap:pretty}
 .facts dt+dd:has([lang=ko]){text-wrap:balance}
-#details p{margin-top:16px;color:var(--muted)}
 #details .actions{margin-top:20px;gap:12px}
 #details .btn{padding:10px 16px;min-height:43px;font-size:.95rem}
 .meta{gap:12px;font-size:.94rem;color:var(--muted)}
@@ -301,7 +303,7 @@ dd a,.text-button{color:var(--blue);text-align:left;text-decoration:underline;te
  .tab{font-size:.94rem}
  .found{margin:22px 0 14px}
  .row,.papers .row{grid-template-columns:minmax(0,1fr) 20px;gap:12px 10px;padding:23px 0}
- .papers .side{flex-wrap:wrap}
+ .papers .side,.row:has(.project-info) .side{flex-wrap:wrap}
  #subgroups{gap:6px;margin-top:15px}
  .subtab{padding:8px 11px;font-size:.885rem}
  .row .side{flex-direction:row;align-items:center;gap:12px;grid-column:1;grid-row:1;padding:0}

@@ -15,6 +15,8 @@ function date(value,long=false){
   const [y,m,d]=value.split('-');
   return monthNames[Number(m)-1]+' '+(d&&long?Number(d)+', ':'')+y;
 }
+const yearMonth=value=>value.slice(0,7).replace('-','.');
+const recordDate=r=>r.category==='projects'?yearMonth(r.date)+' – '+yearMonth(r.end):date(r.date);
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 $('#year').textContent=today.slice(0,4);
 const list=[];
@@ -24,7 +26,7 @@ for(const [category,items] of Object.entries(records)){
   for(const item of items){
     item.category=category;
     if(category==='projects'&&!item.type)item.type=today>item.end?'Completed':today<item.date?'Upcoming':'Ongoing';
-    item.search=normalize([pages[category],item.title,item.searchTitle,item.keywords,item.authors,item.authorsKo,item.correspondingAuthor,item.role,item.type,item.index,item.scope,item.jurisdiction,item.work,item.institution,item.agency,item.fundingThousandKRW,fundingText(item),item.applicant,item.summary,item.application,item.grant,item.venue,item.venueKo,item.detail,item.printISSN,item.onlineISSN,item.organizer,item.region,item.date,item.end,item.filed,item.doi].join(' '));
+    item.search=normalize([pages[category],item.title,item.searchTitle,item.keywords,item.authors,item.authorsKo,item.correspondingAuthor,item.role,item.type,item.index,item.scope,item.jurisdiction,item.work,item.institution,item.agency,item.fundingThousandKRW,fundingText(item),item.applicant,item.application,item.grant,item.venue,item.venueKo,item.detail,item.printISSN,item.onlineISSN,item.organizer,item.region,item.date,item.end,item.filed,item.doi].join(' '));
     list.push(item);
   }
 }
@@ -150,7 +152,8 @@ function doiValue(paper){
   return '<a class="doi-link" href="'+esc(destination)+'" target="_blank" rel="noopener noreferrer" aria-label="DOI '+esc(id)+' (opens in a new tab)">'+esc(id)+'<span aria-hidden="true">↗</span></a>';
 }
 function renderRow(r){
-  let first,second,stamp=date(r.date);
+  const stamp=recordDate(r);
+  let first,second;
   if(r.category==='publications'){
     return '<article class="row paper-row">'+
       '<div class="side">'+status(r)+'<time>'+stamp+'</time></div>'+
@@ -158,11 +161,9 @@ function renderRow(r){
       '<p>'+workTitle(r.authors)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>'+
       (showDoi(r)?'<p class="doi-line"><span class="doi-label">DOI</span>'+doiValue(r)+'</p>':'')+'</div>'+
       '<span class="row-icon">'+svg('more')+'</span></article>';
-  }else if(r.category==='projects'){
-    stamp=r.date.slice(0,4)===r.end.slice(0,4)?date(r.date).split(' ')[0]+' – '+date(r.end):r.date.slice(0,4)+' – '+r.end.slice(0,4);
   }else if(r.category==='patents'){
     first=r.authors;second=r.jurisdiction+' · '+(r.region==='International (PCT)'?'PCT':r.region)+' · '+(r.grant||r.application);
-  }else{
+  }else if(r.category==='awards'){
     first=r.work;second=r.venue;
   }
   const info=r.category==='projects'
@@ -312,7 +313,7 @@ function showMatches(){
  $('#matches').innerHTML=!q?'<p>Browse by section</p><div class="quicklinks">'+Object.entries(pages).map(([key,title])=>'<a href="#'+key+'">'+title+'</a>').join('')+'</div>':
  '<p role="status">'+(total?total+(total===1?' result':' results'):'No matching results. Try a different topic or name.')+'</p>'+
  people.map(person=>'<a class="hit" href="#members?focus='+person.slug+'"><small>'+person.group+' · '+esc(person.role)+'</small>'+esc(person.name)+'</a>').join('')+
- hits.map(r=>'<button class="hit" data-record="'+r.id+'"><small>'+(r.category==='publications'?classification(r):r.jurisdiction?r.jurisdiction+' Patent':pages[r.category])+' · '+date(r.date)+'</small>'+workTitle(r.title)+(r.work?' — '+workTitle(r.work):'')+'</button>').join('');
+ hits.map(r=>'<button class="hit" data-record="'+r.id+'"><small>'+(r.category==='publications'?classification(r):r.jurisdiction?r.jurisdiction+' Patent':pages[r.category])+' · '+recordDate(r)+'</small>'+workTitle(r.title)+(r.work?' — '+workTitle(r.work):'')+'</button>').join('');
  $('#matches').scrollTop=0;
 }
 function openSearch(){
@@ -343,7 +344,7 @@ function showDetails(id){
     if(showDoi(r)&&r.doi)extra.push('<a href="'+esc(r.publisherUrl||r.doi)+'" class="btn primary" target="_blank" rel="noopener">'+svg('book')+'View paper</a>');
     extra.push('<button class="btn subtle" id="copy">'+svg('copy')+'Copy citation</button>');
   }else if(k==='projects'){
-    rows.push(['Period',date(r.date,true)+' – '+date(r.end,true)],...projectFields(r));
+    rows.push(['Period',recordDate(r)],...projectFields(r));
   }else if(k==='patents'){
     rows.push(['Inventors',r.authors],['Institution',r.institution],['Applicant',r.applicant],['Jurisdiction',r.jurisdiction+' ('+(r.region==='International (PCT)'?'PCT':r.region)+')'],['Filed',date(r.filed,true)],['Application no.',r.application]);
     if(r.grant)rows.push(['Granted',date(r.date,true)],['Patent no.',r.grant]);
@@ -357,7 +358,7 @@ function showDetails(id){
   }else{
     extra.push('<a href="#'+k+'" class="btn subtle">'+svg('list')+'All '+k+'</a>');
   }
-  details.innerHTML='<div class="dialog-head"><span class="meta">'+status(r)+pages[k]+'</span><button class="icon-btn" aria-label="Close details" data-dismiss autofocus>'+svg('close')+'</button></div><h2 id="detail-title">'+workTitle(r.title)+'</h2>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'<dl class="facts">'+rows.filter(pair=>pair[1]).map(([a,b])=>'<div><dt>'+workTitle(a)+'</dt><dd>'+(a==='DOI'?b:workTitle(b))+'</dd></div>').join('')+'</dl><div class="actions">'+extra.join('')+'</div>';
+  details.innerHTML='<div class="dialog-head"><span class="meta">'+status(r)+pages[k]+'</span><button class="icon-btn" aria-label="Close details" data-dismiss autofocus>'+svg('close')+'</button></div><h2 id="detail-title">'+workTitle(r.title)+'</h2><dl class="facts">'+rows.filter(pair=>pair[1]).map(([a,b])=>'<div><dt>'+workTitle(a)+'</dt><dd>'+(a==='DOI'?b:workTitle(b))+'</dd></div>').join('')+'</dl><div class="actions">'+extra.join('')+'</div>';
   if(!details.open)details.showModal();
   details.scrollTop=0;
   details.querySelector('button').focus({preventScroll:true});
