@@ -10,13 +10,8 @@ const patentStatuses=['Granted','Application'];
 const publicationGroups={Journal:['KCI','SCI','BK21 Conference'],Conference:['Domestic','International']};
 const classification=r=>r.index==='BK21 Conference'?r.index:r.index?r.index+' Journal':r.scope?r.scope+' Conference':r.type;
 const workTitle=s=>/[가-힣]/.test(s)?'<span lang="ko">'+esc(s)+'</span>':esc(s);
-const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function date(value,long=false){
-  const [y,m,d]=value.split('-');
-  return monthNames[Number(m)-1]+' '+(d&&long?Number(d)+', ':'')+y;
-}
 const yearMonth=value=>value.slice(0,7).replace('-','.');
-const recordDate=r=>r.category==='projects'?yearMonth(r.date)+' – '+yearMonth(r.end):date(r.date);
+const recordDate=r=>r.category==='projects'?yearMonth(r.date)+' – '+yearMonth(r.end):yearMonth(r.date);
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 $('#year').textContent=today.slice(0,4);
 const list=[];
@@ -26,14 +21,14 @@ for(const [category,items] of Object.entries(records)){
   for(const item of items){
     item.category=category;
     if(category==='projects'&&!item.type)item.type=today>item.end?'Completed':today<item.date?'Upcoming':'Ongoing';
-    item.search=normalize([pages[category],item.title,item.searchTitle,item.keywords,item.authors,item.authorsKo,item.correspondingAuthor,item.role,item.type,item.index,item.scope,item.jurisdiction,item.work,item.institution,item.agency,item.fundingThousandKRW,fundingText(item),item.applicant,item.application,item.grant,item.venue,item.venueKo,item.detail,item.printISSN,item.onlineISSN,item.organizer,item.region,item.date,item.end,item.filed,item.doi].join(' '));
+    item.search=normalize([pages[category],item.title,item.searchTitle,item.keywords,item.authors,item.authorsKo,item.correspondingAuthors,item.role,item.type,item.index,item.scope,item.jurisdiction,item.work,item.institution,item.agency,item.fundingThousandKRW,fundingText(item),item.applicant,item.application,item.grant,item.venue,item.venueKo,item.detail,item.printISSN,item.onlineISSN,item.organizer,item.region,item.date,item.end,item.filed,item.doi].join(' '));
     list.push(item);
   }
 }
 list.sort((a,b)=>b.date.localeCompare(a.date));
 const find=id=>list.find(r=>r.id===id);
 const matches=(r,term)=>normalize(term).trim().split(/ +/).every(t=>r.search.includes(t));
-const page=$('#page'),home=$('#home-view'),finder=$('#finder'),details=$('#details');
+const page=$('#page'),home=$('#home-view'),finder=$('#finder');
 const news=[
  {id:'publication-47'},
  {id:'publication-48'},
@@ -47,7 +42,7 @@ const news=[
  {id:'patent-22',headline:'U.S. patent application filed for a method of processing embeddings for image generation'},
  {id:'publication-10'},
  {id:'award-5'},
- {id:'project-17',scope:'Domestic',headline:'개인정보보호위원회 지원으로 실시간 딥페이크 억제 기술 개발 착수'},
+ {id:'project-17',scope:'Domestic',headline:find('project-17').agency+' 지원으로 실시간 딥페이크 억제 기술 개발 착수'},
  {id:'publication-18',headline:'Study tests language models for backdoors in federated learning'},
  {id:'publication-32',headline:'Study on passkey registration published in the IFIP SEC 2024 proceedings'}
 ];
@@ -82,10 +77,10 @@ function newsRows(){
     const scope=story.scope||r.jurisdiction||r.scope||(r.paper&&find(r.paper)?.scope);
     const ko=scope?scope==='Domestic':r.index==='KCI';
     const label=(ko?domesticLabels:labels)[k];
-    const stamp=ko?r.date.slice(0,4)+'년 '+Number(r.date.slice(5,7))+'월':date(r.date);
+    const stamp=yearMonth(r.date);
     const headline=story.headline||(ko?domesticHeadline(r):r.title);
     return '<article lang="'+(ko?'ko':'en')+'"'+(i>=4?' hidden':'')+'>'+
-      '<a class="news-item" href="#'+k+'?record='+r.id+'" aria-haspopup="dialog">'+
+      '<a class="news-item" href="#'+k+'?record='+r.id+'">'+
       '<time datetime="'+r.date+'">'+stamp+'</time><span class="tag '+k+(k==='patents'&&r.type==='Granted'?' issued':'')+'">'+esc(newsBadge(r,label))+'</span>'+
       '<strong>'+esc(headline)+'</strong>'+svg('chevron')+'</a></article>';
   }).join('');
@@ -151,25 +146,33 @@ function doiValue(paper){
   const destination=paper.publisherUrl||paper.doi;
   return '<a class="doi-link" href="'+esc(destination)+'" target="_blank" rel="noopener noreferrer" aria-label="DOI '+esc(id)+' (opens in a new tab)">'+esc(id)+'<span aria-hidden="true">↗</span></a>';
 }
+function authorLine(paper){
+  return paper.authors.split(/,\s*/).map((name,index)=>{
+    let marks='';
+    if(index===0||paper.coFirstAuthors?.includes(name)){
+      const role=paper.coFirstAuthors?.length?'Co-first author':'First author';
+      marks+='<span class="author-mark" aria-label="'+role+'">(1)</span>';
+    }
+    if(paper.correspondingAuthors?.includes(name))marks+='<span class="author-mark" aria-label="Corresponding author">(*)</span>';
+    return marks?'<span class="marked-author">'+workTitle(name)+marks+'</span>':workTitle(name);
+  }).join(', ');
+}
 function renderRow(r){
-  const stamp=recordDate(r);
-  let first,second;
+  let info;
   if(r.category==='publications'){
-    return '<article class="row paper-row">'+
-      '<div class="side">'+status(r)+'<time>'+stamp+'</time></div>'+
-      '<div class="main-copy"><h3><button class="paper-title" data-record="'+r.id+'" aria-haspopup="dialog">'+workTitle(r.title)+'</button></h3>'+
-      '<p>'+workTitle(r.authors)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>'+
-      (showDoi(r)?'<p class="doi-line"><span class="doi-label">DOI</span>'+doiValue(r)+'</p>':'')+'</div>'+
-      '<span class="row-icon">'+svg('more')+'</span></article>';
+    info='<p class="authors">'+authorLine(r)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>'+
+      (showDoi(r)?'<p class="doi-line"><span class="doi-label">DOI</span>'+doiValue(r)+'</p>':'');
+  }else if(r.category==='projects'){
+    info='<div class="project-info" lang="ko">'+projectFields(r).map(([label,value])=>'<span><span class="project-label">'+label+'</span>'+esc(value)+'</span>').join('')+'</div>';
   }else if(r.category==='patents'){
-    first=r.authors;second=r.jurisdiction+' · '+(r.region==='International (PCT)'?'PCT':r.region)+' · '+(r.grant||r.application);
-  }else if(r.category==='awards'){
-    first=r.work;second=r.venue;
+    const region=r.region==='International (PCT)'?'PCT':r.region;
+    info='<p>'+workTitle(r.authors)+'</p><p class="secondary">'+esc([r.jurisdiction,region,r.grant||r.application].join(' · '))+'</p>';
+  }else{
+    info='<p>'+workTitle(r.work)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>';
   }
-  const info=r.category==='projects'
-    ? '<span class="project-info" lang="ko">'+projectFields(r).map(([label,value])=>'<span><span class="project-label">'+label+'</span>'+esc(value)+'</span>').join('')+'</span>'
-    : '<p>'+workTitle(first)+'</p><p class="secondary">'+workTitle(second)+'</p>';
-  return '<button class="row" data-record="'+r.id+'" aria-haspopup="dialog"><span class="side">'+status(r)+'<time>'+stamp+'</time></span><span class="main-copy"><h3>'+workTitle(r.title)+'</h3>'+info+'</span><span class="row-icon">'+svg('more')+'</span></button>';
+  return '<article class="row" id="'+r.id+'" tabindex="-1" aria-labelledby="title-'+r.id+'">'+
+    '<div class="side">'+status(r)+'<span class="record-date">'+recordDate(r)+'</span></div>'+
+    '<div class="main-copy"><h3 id="title-'+r.id+'">'+workTitle(r.title)+'</h3>'+info+'</div></article>';
 }
 function archive(key,params,linkedRecord){
   const data=records[key];
@@ -190,7 +193,10 @@ function archive(key,params,linkedRecord){
   const initialGroup=params.get('group')||(patents?params.get('type'):'');
   let sub=groups().includes(initialGroup)?initialGroup:'';
   if(papers||patents){
-    if(papers)$('.archive').classList.add('papers');
+    if(papers){
+      $('.archive').classList.add('papers');
+      $('#count').insertAdjacentHTML('afterend','<span class="author-key"><span class="author-mark">(1)</span> First or co-first author</span><span class="author-key"><span class="author-mark">(*)</span> Corresponding author</span>');
+    }
     if(patents)$('.tabs').setAttribute('aria-label','Patent jurisdiction');
     $('.toolbar').insertAdjacentHTML('afterend','<div id="subgroups" role="group" aria-label="'+(patents?'Patent status':'Publication category')+'" hidden></div>');
   }
@@ -224,7 +230,7 @@ function archive(key,params,linkedRecord){
     if(chosen!=='All')url.set('type',chosen);
     if(sub)url.set('group',sub);
     if(year.value)url.set('year',year.value);
-    history.replaceState(null,'','#'+key+(url.size?'?'+url:''));
+    if(!initialRecord)history.replaceState(null,'','#'+key+(url.size?'?'+url:''));
     all('.tab').forEach(t=>t.setAttribute('aria-pressed',chosen===t.dataset.type));
     all('.subtab').forEach(t=>t.setAttribute('aria-pressed',sub===t.dataset.group));
     const n=filtered.length;
@@ -233,7 +239,8 @@ function archive(key,params,linkedRecord){
     $('#reset').hidden=projects ? !q&&!year.value : !url.size;
     $('#load').hidden=limit>=n;
     $('.result-list').innerHTML=n?filtered.slice(0,limit).map(renderRow).join(''):'<div class="empty">'+svg('search')+'<h3>No matching results</h3><p>Try another keyword or reset the filters.</p></div>';
-    if(more)all('button.row,.paper-title')[limit-10]?.focus({preventScroll:true});
+    if(papers)all('.author-key').forEach(note=>note.hidden=!n);
+    if(more)all('.result-list .row')[limit-10]?.focus({preventScroll:true});
   }
   $('#load').onclick=()=>{limit+=10;refresh(true)};
   $('#reset').onclick=()=>{
@@ -247,7 +254,6 @@ function archive(key,params,linkedRecord){
   refresh(false,linkedRecord);
 }
 function openLinkedRecord(record){
-  const hash=location.hash;
   const filters=new URLSearchParams();
   if(record.category==='projects')filters.set('type',record.type);
   if(record.category==='patents')filters.set('type',record.jurisdiction);
@@ -259,15 +265,12 @@ function openLinkedRecord(record){
     filters.set('group',record.scope);
   }
   archive(record.category,filters,record);
-  const listHash=location.hash;
-  history.replaceState(null,'',hash);
-  const entry=page.querySelector('[data-record="'+record.id+'"]');
-  entry?.focus({preventScroll:true});
-  entry?.scrollIntoView({block:'center',behavior:'instant'});
-  showDetails(record.id);
-  details.addEventListener('close',()=>{
-    if(location.hash===hash&&!details.open)history.replaceState(null,'',listHash);
-  },{once:true});
+  const entry=document.getElementById(record.id);
+  if(entry){
+    entry.classList.add('linked-record');
+    entry.focus({preventScroll:true});
+    entry.scrollIntoView({block:'center',behavior:'instant'});
+  }
 }
 function route(){
   const [key,options]=location.hash.slice(1).split('?');
@@ -276,7 +279,7 @@ function route(){
   page.hidden=isHome;
   page.replaceChildren();
   setMenu(false);
-  for(const dialog of [finder,details])if(dialog.open)dialog.close();
+  if(finder.open)finder.close();
   document.title=isHome?'AISafetyLab | Kongju National University':pages[key]+' | AISafetyLab';
   all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!isHome){
@@ -302,7 +305,7 @@ function route(){
   }
   window.scrollTo({top:0,left:0,behavior:'instant'});
 }
-window.addEventListener('hashchange',()=>{route();if(!details.open&&!page.contains(document.activeElement))$('#content').focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{route();if(!page.contains(document.activeElement))$('#content').focus({preventScroll:true})});
 route();
 
 function showMatches(){
@@ -313,7 +316,7 @@ function showMatches(){
  $('#matches').innerHTML=!q?'<p>Browse by section</p><div class="quicklinks">'+Object.entries(pages).map(([key,title])=>'<a href="#'+key+'">'+title+'</a>').join('')+'</div>':
  '<p role="status">'+(total?total+(total===1?' result':' results'):'No matching results. Try a different topic or name.')+'</p>'+
  people.map(person=>'<a class="hit" href="#members?focus='+person.slug+'"><small>'+person.group+' · '+esc(person.role)+'</small>'+esc(person.name)+'</a>').join('')+
- hits.map(r=>'<button class="hit" data-record="'+r.id+'"><small>'+(r.category==='publications'?classification(r):r.jurisdiction?r.jurisdiction+' Patent':pages[r.category])+' · '+recordDate(r)+'</small>'+workTitle(r.title)+(r.work?' — '+workTitle(r.work):'')+'</button>').join('');
+ hits.map(r=>'<a class="hit" href="#'+r.category+'?record='+r.id+'"><small>'+(r.category==='publications'?classification(r):r.jurisdiction?r.jurisdiction+' Patent':pages[r.category])+' · '+recordDate(r)+'</small>'+workTitle(r.title)+(r.work?' — '+workTitle(r.work):'')+'</a>').join('');
  $('#matches').scrollTop=0;
 }
 function openSearch(){
@@ -322,67 +325,13 @@ function openSearch(){
 }
 $('#query').oninput=showMatches;
 $('#open-search').onclick=openSearch;
-function citation(p){
-  return p.authors+' ('+p.date.slice(0,4)+'). '+p.title+(/[?.!]$/.test(p.title)?' ':'. ')+p.venue+(p.detail?', '+p.detail:'')+'.'+(p.doi?' '+p.doi:'');
-}
-function showDetails(id){
-  const r=find(id);
-  if(!r)return;
-  const k=r.category;
-  const rows=[],extra=[];
-  if(k==='publications'){
-    if(r.scope&&r.index)rows.push(['Scope',r.scope+' Conference']);
-    const localNames=r.authorsKo?.split(', ')||[];
-    const names=r.authors.split(', ').map((name,i)=>localNames[i]?name+' ('+localNames[i]+')':name);
-    const corresponding=names[localNames.indexOf(r.correspondingAuthor)]||r.correspondingAuthor;
-    const venue=r.venueKo?r.venueKo+' · '+r.venue:r.venue;
-    rows.push([r.authorCount?'Authors ('+r.authorCount+')':'Authors',names.join(', ')],
-      ['Corresponding author',corresponding],['Institution',r.institution],
-      ['Venue',venue],['Details',r.detail],['Date',date(r.date,true)],
-      ['ISSN',r.printISSN&&r.printISSN+' (print) · '+r.onlineISSN+' (online)']);
-    if(showDoi(r))rows.push(['DOI',doiValue(r)]);
-    if(showDoi(r)&&r.doi)extra.push('<a href="'+esc(r.publisherUrl||r.doi)+'" class="btn primary" target="_blank" rel="noopener">'+svg('book')+'View paper</a>');
-    extra.push('<button class="btn subtle" id="copy">'+svg('copy')+'Copy citation</button>');
-  }else if(k==='projects'){
-    rows.push(['Period',recordDate(r)],...projectFields(r));
-  }else if(k==='patents'){
-    rows.push(['Inventors',r.authors],['Institution',r.institution],['Applicant',r.applicant],['Jurisdiction',r.jurisdiction+' ('+(r.region==='International (PCT)'?'PCT':r.region)+')'],['Filed',date(r.filed,true)],['Application no.',r.application]);
-    if(r.grant)rows.push(['Granted',date(r.date,true)],['Patent no.',r.grant]);
-  }else{
-    rows.push([r.type==='Award'?'Paper':'Talk',r.work],['Authors',r.authors],['Event',r.venue],['Organizer',r.organizer],['Institution',r.institution],['Date',date(r.date)]);
-    if(r.paper)extra.push('<button class="btn subtle" data-record="'+r.paper+'">'+svg('book')+'Paper details</button>');
-  }
-  if(k==='projects'){
-    const tab=kinds.projects.includes(r.type)?r.type:kinds.projects[0];
-    extra.push('<a href="#projects?type='+tab+'" class="btn subtle">'+svg('list')+tab+' projects</a>');
-  }else{
-    extra.push('<a href="#'+k+'" class="btn subtle">'+svg('list')+'All '+k+'</a>');
-  }
-  details.innerHTML='<div class="dialog-head"><span class="meta">'+status(r)+pages[k]+'</span><button class="icon-btn" aria-label="Close details" data-dismiss autofocus>'+svg('close')+'</button></div><h2 id="detail-title">'+workTitle(r.title)+'</h2><dl class="facts">'+rows.filter(pair=>pair[1]).map(([a,b])=>'<div><dt>'+workTitle(a)+'</dt><dd>'+(a==='DOI'?b:workTitle(b))+'</dd></div>').join('')+'</dl><div class="actions">'+extra.join('')+'</div>';
-  if(!details.open)details.showModal();
-  details.scrollTop=0;
-  details.querySelector('button').focus({preventScroll:true});
-  if($('#copy'))$('#copy').onclick=async e=>{
-    const button=e.currentTarget;
-    try{
-      await navigator.clipboard.writeText(citation(r));
-      button.textContent='Citation copied';
-      setTimeout(()=>button.innerHTML=svg('copy')+'Copy citation',2300);
-    }catch{
-      if(!$('#copy-text'))details.insertAdjacentHTML('beforeend','<textarea readonly aria-label="Citation" id="copy-text"></textarea>');
-      $('#copy-text').value=citation(r);$('#copy-text').select();
-    }
-  };
-}
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button');
  const a=e.target.closest('a');
  if(!e.composedPath().includes($('header'))&&$('#nav').classList.contains('open'))setMenu(false);
  if(btn?.hasAttribute('data-dismiss'))btn.closest('dialog').close();
- if(btn?.dataset.record)showDetails(btn.dataset.record);
  if(a?.hash?.startsWith('#')&&a.getAttribute('href').startsWith('#')&&!a.classList.contains('skip')){
     if(finder.open)finder.close();
-    if(details.open)details.close();
     setMenu(false);
     if(a.hash===location.hash){e.preventDefault();route()}
  }
@@ -393,7 +342,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#nav').classList.contains('open')){setMenu(false);$('#hamburger').focus()}
- if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!details.open&&!finder.open&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!finder.open&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){
    e.preventDefault();openSearch();
  }
 });

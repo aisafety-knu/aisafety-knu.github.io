@@ -5,10 +5,10 @@ const records = {
       "date": "2026-04-01",
       "end": "2028-12-31",
       "title": "다양한 공격에 강건하며 개인정보 무단 도용 방지를 위한 실시간성 성능을 갖춘 딥페이크 억제 기술개발(노이즈주입형)",
-      "agency": "개인정보보호위원회",
+      "agency": "한국인터넷진흥원",
       "institution": "국립공주대학교",
       "searchTitle": "Real-Time Deepfake Prevention with Protective Noise",
-      "keywords": "Kongju National University Personal Information Protection Commission",
+      "keywords": "Kongju National University KISA Korea Internet & Security Agency",
       "role": "공동연구기관 책임",
       "fundingThousandKRW": 5280000
     },
@@ -42,10 +42,10 @@ const records = {
       "date": "2024-04-01",
       "end": "2027-12-31",
       "title": "생성형 AI 보안 위협 대응 기술 개발",
-      "agency": "과학기술정보통신부",
+      "agency": "정보통신기획평가원",
       "institution": "국립공주대학교",
       "searchTitle": "Defending Generative AI Systems Against Security Threats",
-      "keywords": "Kongju National University Ministry of Science and ICT",
+      "keywords": "Kongju National University IITP Institute of Information & Communications Technology Planning & Evaluation",
       "role": "참여 연구",
       "fundingThousandKRW": 6490000
     },
@@ -67,10 +67,10 @@ const records = {
       "end": "2026-12-31",
       "type": "Completed",
       "title": "안전한 메타버스 환경을 위한 사용자 인증 및 프라이버시 보호 기술개발",
-      "agency": "과학기술정보통신부",
+      "agency": "정보통신기획평가원",
       "institution": "국립공주대학교",
       "searchTitle": "User Authentication and Privacy in the Metaverse",
-      "keywords": "Kongju National University Ministry of Science and ICT",
+      "keywords": "Kongju National University IITP Institute of Information & Communications Technology Planning & Evaluation",
       "role": "공동연구기관 책임",
       "fundingThousandKRW": 5250000
     }
@@ -471,7 +471,6 @@ const records = {
       "authors": "Donghwi Kim, Gwonsang Ryu",
       "authorsKo": "김동휘, 류권상",
       "authorCount": 2,
-      "correspondingAuthor": "류권상",
       "institution": "국립공주대학교",
       "venue": "Journal of the Korea Institute of Information Security & Cryptology",
       "venueKo": "정보보호학회논문지",
@@ -483,7 +482,10 @@ const records = {
       "searchTitle": "1:N User Authentication Using Avatar Behavior Data from a Commercial VR Rhythm Game",
       "detail": "Vol. 36, No. 6, pp. 2025–2039",
       "printISSN": "1598-3986",
-      "onlineISSN": "2288-2715"
+      "onlineISSN": "2288-2715",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "id": "publication-48",
@@ -491,7 +493,6 @@ const records = {
       "authors": "Haneul Yu, Gwonsang Ryu",
       "authorsKo": "유하늘, 류권상",
       "authorCount": 2,
-      "correspondingAuthor": "류권상",
       "institution": "국립공주대학교",
       "venue": "Journal of the Korea Institute of Information Security & Cryptology",
       "venueKo": "정보보호학회논문지",
@@ -503,7 +504,10 @@ const records = {
       "searchTitle": "Proactive Defense Against Deepfake Face Swapping Through Targeted Perturbation of Identity Features",
       "detail": "Vol. 36, No. 6, pp. 2209–2223",
       "printISSN": "1598-3986",
-      "onlineISSN": "2288-2715"
+      "onlineISSN": "2288-2715",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "AI 생성 이미지 탐지기의 일반화 성능 향상을 위한 학습 데이터셋 구성 요인 분석",
@@ -515,7 +519,10 @@ const records = {
       "detail": "Vol. 36, No. 5, pp. 1905–1918",
       "searchTitle": "Analysis of Training Dataset Composition Factors Affecting the Generalization Performance of AI-Generated Image Detectors",
       "index": "KCI",
-      "id": "publication-1"
+      "id": "publication-1",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "VAE 인코더 경로를 표적으로 하는 학습 불필요 딥페이크 선제 방어 기법",
@@ -528,7 +535,10 @@ const records = {
       "searchTitle": "Training-Free Proactive Deepfake Defense Targeting the VAE Encoder Path",
       "scope": "Domestic",
       "id": "publication-4",
-      "keywords": "KIISC Winter Conference (CISC-W)"
+      "keywords": "KIISC Winter Conference (CISC-W)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "ISS-Guard: 신원, 의미론, 공간적 다중 손실 융합을 통한 딥페이크 사전 방어 기법",
@@ -541,7 +551,10 @@ const records = {
       "searchTitle": "ISS-Guard: Proactive Deepfake Defense through Fusion of Identity, Semantic and Spatial Losses",
       "scope": "Domestic",
       "id": "publication-3",
-      "keywords": "KIISC Winter Conference (CISC-W)"
+      "keywords": "KIISC Winter Conference (CISC-W)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "FoundDef: Frozen Pre-trained Encoder 기반 얼굴 교체 딥페이크 능동 방어 기법",
@@ -554,7 +567,10 @@ const records = {
       "searchTitle": "FoundDef: Proactive Defense against Deepfake Face Swapping Using a Frozen Pre-trained Encoder",
       "scope": "Domestic",
       "id": "publication-2",
-      "keywords": "KIISC Winter Conference (CISC-W)"
+      "keywords": "KIISC Winter Conference (CISC-W)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "생성형 AI 기반 이미지 합성·편집에 대한 선제적 보호 기술 동향",
@@ -567,7 +583,10 @@ const records = {
       "searchTitle": "Trends in Proactive Protection against Generative AI Image Synthesis and Editing",
       "scope": "Domestic",
       "id": "publication-6",
-      "keywords": "KIISC Winter Conference (CISC-W)"
+      "keywords": "KIISC Winter Conference (CISC-W)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "BACE: Block-Adaptive Cross-attention Erasure를 이용한 확산 모델의 정합쌍 기반 유해 개념 제거",
@@ -580,7 +599,10 @@ const records = {
       "searchTitle": "BACE: Matched-Pair Erasure of Harmful Concepts in Diffusion Models Using Block-Adaptive Cross-Attention Erasure",
       "scope": "Domestic",
       "id": "publication-5",
-      "keywords": "KIISC Winter Conference (CISC-W)"
+      "keywords": "KIISC Winter Conference (CISC-W)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "최적화 기반 신원 특징 집중 교란을 통한 딥페이크 얼굴 교체 능동 방어 기법",
@@ -593,7 +615,10 @@ const records = {
       "searchTitle": "Proactive Defense against Deepfake Face Swapping through Optimized Perturbation of Identity Features",
       "scope": "Domestic",
       "id": "publication-9",
-      "keywords": "KIISC Chungcheong Chapter Conference"
+      "keywords": "KIISC Chungcheong Chapter Conference",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "비트세이버 리플레이 데이터를 활용한 사용자 식별 연구",
@@ -606,7 +631,10 @@ const records = {
       "searchTitle": "User Identification Using Beat Saber Replay Data",
       "scope": "Domestic",
       "id": "publication-8",
-      "keywords": "KIISC Chungcheong Chapter Conference"
+      "keywords": "KIISC Chungcheong Chapter Conference",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "딥페이크 대응을 위한 사전 방지 기술 동향",
@@ -619,7 +647,10 @@ const records = {
       "searchTitle": "Trends in Proactive Deepfake Prevention",
       "scope": "Domestic",
       "id": "publication-7",
-      "keywords": "KIISC Chungcheong Chapter Conference"
+      "keywords": "KIISC Chungcheong Chapter Conference",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "메타버스 아바타 서명 행위 무자각 인증 연구",
@@ -631,7 +662,10 @@ const records = {
       "detail": "Vol. 36, No. 4, pp. 1305–1316",
       "searchTitle": "A Study of Implicit Authentication Through Metaverse Avatar Signature Behavior",
       "index": "KCI",
-      "id": "publication-10"
+      "id": "publication-10",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "VR 리듬 게임 리플레이 데이터를 활용한 다중 사용자 행위 생체 인증 연구",
@@ -644,7 +678,10 @@ const records = {
       "searchTitle": "Multi-User Behavioral Biometric Authentication Using VR Rhythm Game Replay Data",
       "scope": "Domestic",
       "id": "publication-14",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "UAE, Universal Adversarial Embedding을 이용한 확산 모델의 비파괴적 유해 개념 완화",
@@ -657,7 +694,10 @@ const records = {
       "searchTitle": "UAE: Non-Destructive Mitigation of Harmful Concepts in Diffusion Models Using Universal Adversarial Embedding",
       "scope": "Domestic",
       "id": "publication-13",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "Format-Invariance Training, Master-Replica 전략을 활용한 생성형 이미지 탐지 모델의 압축 강건성 강화",
@@ -670,7 +710,10 @@ const records = {
       "searchTitle": "Improving the Compression Robustness of AI-Generated Image Detectors with Format-Invariance Training and a Master–Replica Strategy",
       "scope": "Domestic",
       "id": "publication-12",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "DINOv2 기반 딥페이크 검출에서 중간 레이어 표현 차이와 배경 의존성",
@@ -683,7 +726,10 @@ const records = {
       "searchTitle": "Intermediate-Layer Representation Differences and Background Dependence in DINOv2-Based Deepfake Detection",
       "scope": "Domestic",
       "id": "publication-11",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "학습 도메인 구성에 따른 AI 생성 이미지 탐지 일반화 성능 분석",
@@ -696,7 +742,10 @@ const records = {
       "searchTitle": "How Training Domain Composition Affects Generalization in AI-Generated Image Detection",
       "scope": "Domestic",
       "id": "publication-15",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "차량용 침입 탐지 시스템에서 프라이버시 보호를 위한 연합 학습의 적용 가능성에 대한 연구",
@@ -709,7 +758,10 @@ const records = {
       "searchTitle": "Assessing Federated Learning for Privacy Protection in Automotive Intrusion Detection Systems",
       "scope": "Domestic",
       "id": "publication-16",
-      "keywords": "Korea Institute of Smart Media Spring Conference"
+      "keywords": "Korea Institute of Smart Media Spring Conference",
+      "correspondingAuthors": [
+        "Hyo-Beom Ahn"
+      ]
     },
     {
       "title": "Text-to-Image 확산 모델에 대한 Jailbreak 프롬프트 생성 및 대응 방안 연구 동향",
@@ -720,7 +772,10 @@ const records = {
       "doi": "",
       "detail": "Vol. 36, No. 2, pp. 5–11",
       "searchTitle": "Research Trends in Jailbreak Prompt Generation and Countermeasures for Text-to-Image Diffusion Models",
-      "id": "publication-17"
+      "id": "publication-17",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "How Robust Are Language Models against Backdoors in Federated Learning?",
@@ -731,7 +786,14 @@ const records = {
       "doi": "https://doi.org/10.32604/cmes.2025.071190",
       "detail": "Vol. 145, pp. 2617–2630",
       "index": "SCI",
-      "id": "publication-18"
+      "id": "publication-18",
+      "correspondingAuthors": [
+        "Hyunil Kim"
+      ],
+      "coFirstAuthors": [
+        "Seunghan Kim",
+        "Changhoon Lim"
+      ]
     },
     {
       "title": "연합학습에서의 연쇄 추론 공격 가능성에 관한 연구",
@@ -743,7 +805,10 @@ const records = {
       "detail": "Vol. 35, No. 5, pp. 1121–1131",
       "searchTitle": "A Study on the Feasibility of Chained Inference Attacks in Federated Learning",
       "index": "KCI",
-      "id": "publication-19"
+      "id": "publication-19",
+      "correspondingAuthors": [
+        "Hyunil Kim"
+      ]
     },
     {
       "title": "Text-to-Image 생성 모델을 위한 의미론적 분해 기반 jailbreak 대응 연구",
@@ -756,7 +821,10 @@ const records = {
       "searchTitle": "Mitigating Jailbreaks in Text-to-Image Generative Models through Semantic Decomposition",
       "scope": "Domestic",
       "id": "publication-20",
-      "keywords": "KIISC Chungcheong Chapter Conference"
+      "keywords": "KIISC Chungcheong Chapter Conference",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "연합학습 환경에서의 적대적 훈련 클라이언트 비율에 따른 전역 모델 강건성 비교",
@@ -768,7 +836,10 @@ const records = {
       "detail": "Vol. 35, No. 4, pp. 839–851",
       "searchTitle": "Impact of Adversarial Training Participation on Global Model Robustness in Federated Learning",
       "index": "KCI",
-      "id": "publication-21"
+      "id": "publication-21",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "프롬프트 분리, 합산 및 오토인코더 보정 기반 적대적 프롬프트 방어 프레임워크",
@@ -781,7 +852,10 @@ const records = {
       "searchTitle": "A Defense Framework for Adversarial Prompts Using Prompt Splitting, Aggregation and Autoencoder Correction",
       "scope": "Domestic",
       "id": "publication-26",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "유해 이미지 생성 방지를 위한 개념 제거 연구 동향",
@@ -794,7 +868,10 @@ const records = {
       "searchTitle": "Research Trends in Concept Erasure to Prevent Harmful Image Generation",
       "scope": "Domestic",
       "id": "publication-25",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "연합학습에서의 백도어 공격 및 방어 기술 동향",
@@ -807,7 +884,10 @@ const records = {
       "searchTitle": "Trends in Backdoor Attacks and Defenses in Federated Learning",
       "scope": "Domestic",
       "id": "publication-24",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Changho Seo"
+      ]
     },
     {
       "title": "연합학습 환경에서의 적대적 훈련 동향",
@@ -820,7 +900,10 @@ const records = {
       "searchTitle": "Trends in Adversarial Training for Federated Learning",
       "scope": "Domestic",
       "id": "publication-23",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "CVSS 지표 분류 자동화 모델의 알고리즘 적합성",
@@ -833,7 +916,10 @@ const records = {
       "searchTitle": "Assessing Algorithm Suitability for Automated Classification of CVSS Metrics",
       "scope": "Domestic",
       "id": "publication-22",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Hyo-Beom Ahn"
+      ]
     },
     {
       "title": "HiPass: Hijacking CTAP in Passkey Authentication",
@@ -844,7 +930,15 @@ const records = {
       "doi": "https://doi.org/10.1109/ACCESS.2025.3570377",
       "detail": "Vol. 13, pp. 92086–92101",
       "index": "SCI",
-      "id": "publication-27"
+      "id": "publication-27",
+      "correspondingAuthors": [
+        "Gwonsang Ryu",
+        "Daeseon Choi"
+      ],
+      "coFirstAuthors": [
+        "Donghyun Kim",
+        "Junseok Sin"
+      ]
     },
     {
       "title": "Detecting Adversarial Examples Using Cross-Modal Semantic Embeddings from Images and Text",
@@ -855,7 +949,11 @@ const records = {
       "doi": "https://doi.org/10.1109/ACCESS.2025.3542825",
       "detail": "Vol. 13, pp. 39330–39342",
       "index": "SCI",
-      "id": "publication-28"
+      "id": "publication-28",
+      "correspondingAuthors": [
+        "Gwonsang Ryu",
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "메타버스 보안 강화를 위한 동작 기반 사용자 인증",
@@ -867,7 +965,10 @@ const records = {
       "detail": "Vol. 34, No. 3, pp. 493–503",
       "searchTitle": "Motion-Based User Authentication for Enhanced Metaverse Security",
       "index": "KCI",
-      "id": "publication-29"
+      "id": "publication-29",
+      "correspondingAuthors": [
+        "Gwonsang Ryu"
+      ]
     },
     {
       "title": "인과추론 기반 객체 탐지 모델 취약점 분석 방안",
@@ -880,7 +981,10 @@ const records = {
       "searchTitle": "A Causal Inference Approach to Analyzing Object Detection Model Vulnerabilities",
       "scope": "Domestic",
       "id": "publication-31",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "비전 트랜스포머를 위한 적대적 이미지 탐지 연구",
@@ -893,7 +997,10 @@ const records = {
       "searchTitle": "Adversarial Image Detection for Vision Transformers",
       "scope": "Domestic",
       "id": "publication-30",
-      "keywords": "KIISC Summer Conference (CISC-S)"
+      "keywords": "KIISC Summer Conference (CISC-S)",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "Session Replication Attack through QR Code Sniffing in Passkey CTAP Registration",
@@ -905,7 +1012,10 @@ const records = {
       "detail": "",
       "scope": "International",
       "index": "BK21 Conference",
-      "id": "publication-32"
+      "id": "publication-32",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "Detection of Adversarial Attacks Based on Differences in Image Entropy",
@@ -916,7 +1026,10 @@ const records = {
       "doi": "https://doi.org/10.1007/s10207-023-00735-6",
       "detail": "Vol. 23, pp. 299–314",
       "index": "SCI",
-      "id": "publication-33"
+      "id": "publication-33",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "Data Reconstruction Attack with Label Guessing for Federated Learning",
@@ -927,7 +1040,10 @@ const records = {
       "doi": "https://doi.org/10.53106/160792642023072404007",
       "detail": "Vol. 24, No. 4, pp. 893–903",
       "index": "SCI",
-      "id": "publication-38"
+      "id": "publication-38",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "적대적 공격을 방어하기 위한 StarGAN 기반의 탐지 및 정화 연구",
@@ -939,7 +1055,10 @@ const records = {
       "detail": "Vol. 33, No. 3, pp. 449–458",
       "searchTitle": "StarGAN-Based Detection and Purification Studies to Defend against Adversarial Attacks",
       "index": "KCI",
-      "id": "publication-39"
+      "id": "publication-39",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "A Hybrid Adversarial Training for Deep Learning Model and Denoising Network Resistant to Adversarial Examples",
@@ -950,7 +1069,10 @@ const records = {
       "doi": "https://doi.org/10.1007/s10489-022-03991-6",
       "detail": "Vol. 53, No. 8, pp. 9174–9187",
       "index": "SCI",
-      "id": "publication-41"
+      "id": "publication-41",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "생성 AI 보안 및 프라이버시 이슈",
@@ -961,7 +1083,10 @@ const records = {
       "doi": "",
       "detail": "Vol. 30, No. 1, pp. 26–34",
       "searchTitle": "Security and Privacy Issues in Generative AI",
-      "id": "publication-42"
+      "id": "publication-42",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     },
     {
       "title": "Feature-based Adversarial Training for Deep Learning Models Resistant to Transferable Adversarial Examples",
@@ -972,7 +1097,10 @@ const records = {
       "doi": "https://doi.org/10.1587/transinf.2021EDP7198",
       "detail": "Vol. E105-D, No. 5, pp. 1039–1049",
       "index": "SCI",
-      "id": "publication-46"
+      "id": "publication-46",
+      "correspondingAuthors": [
+        "Daeseon Choi"
+      ]
     }
   ]
 };
