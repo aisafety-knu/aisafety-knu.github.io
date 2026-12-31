@@ -27,6 +27,20 @@ const records = {
       "fundingThousandKRW": 19000
     },
     {
+      "id": "project-19",
+      "date": "2025-04-01",
+      "end": "2026-02-14",
+      "type": "Completed",
+      "title": "AI 기반 NIDS를 속이기 위한 적대적 패킷 탐지 연구",
+      "summary": "This project studied how to detect adversarial packets designed to evade AI-based network intrusion detection systems (NIDS).",
+      "institution": "국립공주대학교",
+      "agency": "국립공주대학교",
+      "role": "연구책임",
+      "searchTitle": "Detecting Adversarial Packets Designed to Evade AI-Based Network Intrusion Detection Systems",
+      "keywords": "Kongju National University Principal Investigator 연구책임자 네트워크 침입 탐지 시스템",
+      "fundingThousandKRW": 10000
+    },
+    {
       "id": "project-16",
       "date": "2024-04-01",
       "end": "2027-12-31",
