@@ -74,9 +74,9 @@ const records = {
       "title": "안전한 메타버스 환경을 위한 사용자 인증 및 프라이버시 보호 기술개발",
       "summary": "This project investigated how virtual environments can verify user identity while protecting personal information.",
       "agency": "과학기술정보통신부",
-      "institution": "숭실대학교",
+      "institution": "국립공주대학교",
       "searchTitle": "User Authentication and Privacy in the Metaverse",
-      "keywords": "Soongsil University Ministry of Science and ICT",
+      "keywords": "Kongju National University Ministry of Science and ICT",
       "role": "공동연구기관 책임",
       "fundingThousandKRW": 5250000
     }
