@@ -145,10 +145,22 @@ function status(r){
   return '<span class="tag '+(r.type==='Granted'||r.type==='Ongoing'?'granted':r.type==='Conference'?'conference':r.category==='awards'?'awards':r.type==='Review Article'?'review':'')+'">'+classification(r)+'</span>';
 }
 const projectFields=r=>[['수행기관',r.institution],['지원기관',r.agency],['역할 (류권상)',r.role],['총 연구비',fundingText(r)]];
+const showDoi=paper=>!(paper.type==='Conference'&&paper.scope==='Domestic');
+function doiValue(paper){
+  if(!paper.doi)return '<span class="doi-missing">Not listed</span>';
+  const id=paper.doi.replace('https://doi.org/','');
+  const destination=paper.publisherUrl||paper.doi;
+  return '<a class="doi-link" href="'+esc(destination)+'" target="_blank" rel="noopener noreferrer" aria-label="DOI '+esc(id)+' (opens in a new tab)">'+esc(id)+'<span aria-hidden="true">↗</span></a>';
+}
 function renderRow(r){
   let first,second,stamp=date(r.date);
   if(r.category==='publications'){
-    first=r.authors;second=r.venue;
+    return '<article class="row paper-row">'+
+      '<div class="side">'+status(r)+'<time>'+stamp+'</time></div>'+
+      '<div class="main-copy"><h3><button class="paper-title" data-record="'+r.id+'" aria-haspopup="dialog">'+workTitle(r.title)+'</button></h3>'+
+      '<p>'+workTitle(r.authors)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>'+
+      (showDoi(r)?'<p class="doi-line"><span class="doi-label">DOI</span>'+doiValue(r)+'</p>':'')+'</div>'+
+      '<span class="row-icon">'+svg('more')+'</span></article>';
   }else if(r.category==='projects'){
     stamp=r.date.slice(0,4)===r.end.slice(0,4)?date(r.date).split(' ')[0]+' – '+date(r.end):r.date.slice(0,4)+' – '+r.end.slice(0,4);
   }else if(r.category==='patents'){
@@ -222,7 +234,7 @@ function archive(key,params){
     $('#reset').hidden=projects ? !q&&!year.value : !url.size;
     $('#load').hidden=limit>=n;
     $('.result-list').innerHTML=n?filtered.slice(0,limit).map(renderRow).join(''):'<div class="empty">'+svg('search')+'<h3>No matching results</h3><p>Try another keyword or reset the filters.</p></div>';
-    if(more)all('.row')[limit-10]?.focus({preventScroll:true});
+    if(more)all('button.row,.paper-title')[limit-10]?.focus({preventScroll:true});
   }
   $('#load').onclick=()=>{limit+=10;refresh(true)};
   $('#reset').onclick=()=>{
@@ -300,8 +312,9 @@ function showDetails(id){
     rows.push([r.authorCount?'Authors ('+r.authorCount+')':'Authors',names.join(', ')],
       ['Corresponding author',corresponding],['Institution',r.institution],
       ['Venue',venue],['Details',r.detail],['Date',date(r.date,true)],
-      ['ISSN',r.printISSN&&r.printISSN+' (print) · '+r.onlineISSN+' (online)'],['DOI',r.doi]);
-    if(r.doi)extra.push('<a href="'+esc(r.doi)+'" class="btn primary" target="_blank" rel="noopener">'+svg('book')+'View paper</a>');
+      ['ISSN',r.printISSN&&r.printISSN+' (print) · '+r.onlineISSN+' (online)']);
+    if(showDoi(r))rows.push(['DOI',doiValue(r)]);
+    if(showDoi(r)&&r.doi)extra.push('<a href="'+esc(r.publisherUrl||r.doi)+'" class="btn primary" target="_blank" rel="noopener">'+svg('book')+'View paper</a>');
     extra.push('<button class="btn subtle" id="copy">'+svg('copy')+'Copy citation</button>');
   }else if(k==='projects'){
     rows.push(['Period',date(r.date,true)+' – '+date(r.end,true)],...projectFields(r));
@@ -318,7 +331,7 @@ function showDetails(id){
   }else{
     extra.push('<a href="#'+k+'" class="btn subtle">'+svg('list')+'All '+k+'</a>');
   }
-  details.innerHTML='<div class="dialog-head"><span class="meta">'+status(r)+pages[k]+'</span><button class="icon-btn" aria-label="Close details" data-dismiss autofocus>'+svg('close')+'</button></div><h2 id="detail-title">'+workTitle(r.title)+'</h2>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'<dl class="facts">'+rows.filter(pair=>pair[1]).map(([a,b])=>'<div><dt>'+workTitle(a)+'</dt><dd>'+(a==='DOI'?'<a href="'+esc(b)+'" target="_blank" rel="noopener">'+esc(b.replace('https://doi.org/',''))+'</a>':workTitle(b))+'</dd></div>').join('')+'</dl><div class="actions">'+extra.join('')+'</div>';
+  details.innerHTML='<div class="dialog-head"><span class="meta">'+status(r)+pages[k]+'</span><button class="icon-btn" aria-label="Close details" data-dismiss autofocus>'+svg('close')+'</button></div><h2 id="detail-title">'+workTitle(r.title)+'</h2>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'<dl class="facts">'+rows.filter(pair=>pair[1]).map(([a,b])=>'<div><dt>'+workTitle(a)+'</dt><dd>'+(a==='DOI'?b:workTitle(b))+'</dd></div>').join('')+'</dl><div class="actions">'+extra.join('')+'</div>';
   if(!details.open)details.showModal();
   details.scrollTop=0;
   details.querySelector('button').focus({preventScroll:true});

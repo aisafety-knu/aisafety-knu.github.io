@@ -137,6 +137,15 @@ footer .logo{color:#fff;font-size:1.4rem}
 .row h3{font-weight:720;font-size:1.22rem;letter-spacing:-.02em;line-height:1.42}
 .row p{margin-top:5px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
 .row p.secondary{color:#5e6b81;font-size:.94rem}
+.paper-row{position:relative}
+.paper-title{text-align:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
+.paper-title::after{content:"";position:absolute;inset:0}
+.paper-row .doi-line{display:flex;align-items:baseline;gap:9px;margin-top:8px;font-size:.88rem;line-height:1.55}
+.doi-label{font-size:.74rem;font-weight:700;letter-spacing:.055em;color:var(--muted)}
+.doi-link{position:relative;z-index:1;color:#1457c9;font-weight:520;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#aec8ef;text-underline-offset:3px}
+.doi-link:hover,.doi-link:focus-visible{text-decoration-color:currentColor}
+.doi-link span{margin-left:.3em;display:inline-block;text-decoration:none}
+.doi-missing{color:var(--dim)}
 .project-info{display:grid;grid-template-columns:1fr 1.2fr 1.22fr 1fr;gap:12px 18px;max-width:860px;margin-top:15px;line-height:1.6;font-size:.96rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .project-info>span{display:grid;align-content:start;gap:2px}
 .project-label{font-size:.88rem;color:var(--dim);font-weight:500}
