@@ -33,21 +33,21 @@ const find=id=>list.find(r=>r.id===id);
 const matches=(r,term)=>normalize(term).trim().split(/ +/).every(t=>r.search.includes(t));
 const page=$('#page'),home=$('#home-view'),finder=$('#finder'),details=$('#details');
 const news=[
- {id:'publication-47',copy:'김동휘·류권상 연구팀은 VR 리듬 게임 속 아바타의 움직임을 분석해 등록된 사용자 중 누가 게임을 하고 있는지 식별하는 방법을 정보보호학회논문지에 발표했습니다.'},
- {id:'publication-48',copy:'유하늘·류권상 연구팀은 개인을 구별하는 얼굴 특징을 선택적으로 교란해 딥페이크 얼굴 교체를 막는 기법을 정보보호학회논문지에 발표했습니다.'},
- {id:'patent-25',copy:'윤태준·이재웅·임성우·류권상 연구팀은 입력 이미지와 복원 이미지의 차이를 이용해 변조된 영역을 찾는 기술을 개발했습니다. 출원인은 국립공주대학교 산학협력단입니다.'},
- {id:'patent-24',copy:'서채은·류권상이 개발한 확산 모델 학습 장치와 이미지 생성 장치에 대해 국립공주대학교 산학협력단이 특허를 출원했습니다.'},
- {id:'patent-23',copy:'유하늘·류권상이 발명한 보호 이미지 생성 장치와 방법에 대해 국립공주대학교 산학협력단이 특허를 출원했습니다.'},
- {id:'publication-1',copy:'강현성·윤태준·이재웅·류권상 연구팀이 학습 데이터의 구성이 처음 보는 AI 생성 이미지의 탐지 성능에 미치는 영향을 분석해 정보보호학회논문지에 발표했습니다.'},
- {id:'award-7',copy:'유하늘·류권상 연구팀이 사전 학습된 인코더를 활용해 딥페이크 얼굴 교체를 방어하는 기법인 FoundDef로 정보보호학회장상을 받았습니다.'},
- {id:'patent-7',headline:'디노이징 네트워크와 심층신경망을 동시에 훈련하는 적대적 학습 기술 특허 등록',copy:'류권상·최대선이 발명한 적대적 학습 장치와 방법, 프로그램 기록매체에 관한 특허가 숭실대학교 산학협력단 명의로 등록됐습니다.'},
- {id:'award-6',copy:'유하늘·류권상 연구팀이 「최적화 기반 신원 특징 집중 교란을 통한 딥페이크 얼굴 교체 능동 방어 기법」으로 장려상을 받았습니다.'},
- {id:'patent-22',headline:'U.S. patent application filed for a method of processing embeddings for image generation',copy:'The application names Gwonsang Ryu and Chaeun Seo as inventors. It was filed on September 9, 2026, under application number 19/801,290.'},
- {id:'publication-10',copy:'김동휘·류권상 연구팀이 메타버스에서 아바타가 서명할 때 나타나는 동작 특성으로 사용자를 인증하는 연구를 정보보호학회논문지에 발표했습니다.'},
- {id:'award-5',copy:'강현성·윤태준·이재웅·류권상 연구팀이 「학습 도메인 구성에 따른 AI 생성 이미지 탐지 일반화 성능 분석」으로 정보보호학회장상을 받았습니다.'},
- {id:'project-17',scope:'Domestic',headline:'개인정보보호위원회 지원으로 실시간 딥페이크 억제 기술 개발 착수',copy:'국립공주대학교 연구팀이 개인정보의 무단 도용을 막기 위해 이미지에 미세한 노이즈를 넣어 딥페이크 생성을 억제하는 기술을 연구합니다.'},
- {id:'publication-18',headline:'Study tests language models for backdoors in federated learning',copy:'The study examines the robustness of language models trained across multiple participants.'},
- {id:'publication-32',headline:'Study on passkey registration published in the IFIP SEC 2024 proceedings',copy:'Donghyun Kim, Seungmin Kim, Gwonsang Ryu and Daeseon Choi examined the security of passkey registration.'}
+ {id:'publication-47'},
+ {id:'publication-48'},
+ {id:'patent-25'},
+ {id:'patent-24'},
+ {id:'patent-23'},
+ {id:'publication-1'},
+ {id:'award-7'},
+ {id:'patent-7',headline:'디노이징 네트워크와 심층신경망을 동시에 훈련하는 적대적 학습 기술 특허 등록'},
+ {id:'award-6'},
+ {id:'patent-22',headline:'U.S. patent application filed for a method of processing embeddings for image generation'},
+ {id:'publication-10'},
+ {id:'award-5'},
+ {id:'project-17',scope:'Domestic',headline:'개인정보보호위원회 지원으로 실시간 딥페이크 억제 기술 개발 착수'},
+ {id:'publication-18',headline:'Study tests language models for backdoors in federated learning'},
+ {id:'publication-32',headline:'Study on passkey registration published in the IFIP SEC 2024 proceedings'}
 ];
 const domesticLabels={publications:'논문',patents:'특허',awards:'수상',projects:'연구과제'};
 function newsBadge(r,label){
@@ -82,13 +82,10 @@ function newsRows(){
     const label=(ko?domesticLabels:labels)[k];
     const stamp=ko?r.date.slice(0,4)+'년 '+Number(r.date.slice(5,7))+'월':date(r.date);
     const headline=story.headline||(ko?domesticHeadline(r):r.title);
-    const action=ko?label+' 상세 보기':'View '+label.toLowerCase()+' details';
     return '<article lang="'+(ko?'ko':'en')+'"'+(i>=4?' hidden':'')+'>'+
-      '<button class="news-item" aria-controls="story-'+i+'" aria-expanded="false">'+
+      '<a class="news-item" href="#'+k+'?record='+r.id+'" aria-haspopup="dialog">'+
       '<time datetime="'+r.date+'">'+stamp+'</time><span class="tag '+k+(k==='patents'&&r.type==='Granted'?' issued':'')+'">'+esc(newsBadge(r,label))+'</span>'+
-      '<strong>'+esc(headline)+'</strong>'+svg('chevron')+'</button>'+
-      '<div class="news-body" id="story-'+i+'" hidden><p>'+esc(story.copy)+'</p>'+
-      '<button class="link" data-record="'+r.id+'">'+action+'</button></div></article>';
+      '<strong>'+esc(headline)+'</strong>'+svg('chevron')+'</a></article>';
   }).join('');
 }
 newsRows();
@@ -173,7 +170,7 @@ function renderRow(r){
     : '<p>'+workTitle(first)+'</p><p class="secondary">'+workTitle(second)+'</p>';
   return '<button class="row" data-record="'+r.id+'" aria-haspopup="dialog"><span class="side">'+status(r)+'<time>'+stamp+'</time></span><span class="main-copy"><h3>'+workTitle(r.title)+'</h3>'+info+'</span><span class="row-icon">'+svg('more')+'</span></button>';
 }
-function archive(key,params){
+function archive(key,params,linkedRecord){
   const data=records[key];
   const patents=key==='patents',projects=key==='projects';
   const options=projects?kinds.projects:['All',...kinds[key].filter(k=>data.some(r=>(patents?r.jurisdiction:r.type)===k))];
@@ -210,7 +207,7 @@ function archive(key,params){
   if(papers)query.placeholder='Search papers';
   if(matchMedia('(max-width: 420px)').matches)query.placeholder='Search';
   query.value=params.get('q')||'';
-  function refresh(more=false){
+  function refresh(more=false,initialRecord){
     if(!more)limit=10;
     const q=query.value.trim();
     const filtered=data.filter(r=>{
@@ -230,6 +227,7 @@ function archive(key,params){
     all('.tab').forEach(t=>t.setAttribute('aria-pressed',chosen===t.dataset.type));
     all('.subtab').forEach(t=>t.setAttribute('aria-pressed',sub===t.dataset.group));
     const n=filtered.length;
+    if(initialRecord)limit=Math.max(limit,10*Math.ceil((filtered.indexOf(initialRecord)+1)/10));
     $('#count').textContent=n+' '+(n===1?'result':'results');
     $('#reset').hidden=projects ? !q&&!year.value : !url.size;
     $('#load').hidden=limit>=n;
@@ -245,7 +243,30 @@ function archive(key,params){
   query.oninput=year.onchange=()=>refresh();
   all('.tab').forEach(b=>b.onclick=()=>{chosen=b.dataset.type;if(!patents)sub='';drawFilters();refresh()});
   drawFilters(params.get('year'));
-  refresh();
+  refresh(false,linkedRecord);
+}
+function openLinkedRecord(record){
+  const hash=location.hash;
+  const filters=new URLSearchParams();
+  if(record.category==='projects')filters.set('type',record.type);
+  if(record.category==='patents')filters.set('type',record.jurisdiction);
+  if(record.category==='publications'&&record.index){
+    filters.set('type','Journal');
+    filters.set('group',record.index);
+  }else if(record.category==='publications'&&record.scope){
+    filters.set('type','Conference');
+    filters.set('group',record.scope);
+  }
+  archive(record.category,filters,record);
+  const listHash=location.hash;
+  history.replaceState(null,'',hash);
+  const entry=page.querySelector('[data-record="'+record.id+'"]');
+  entry?.focus({preventScroll:true});
+  entry?.scrollIntoView({block:'center',behavior:'instant'});
+  showDetails(record.id);
+  details.addEventListener('close',()=>{
+    if(location.hash===hash&&!details.open)history.replaceState(null,'',listHash);
+  },{once:true});
 }
 function route(){
   const [key,options]=location.hash.slice(1).split('?');
@@ -259,6 +280,11 @@ function route(){
   all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!isHome){
     const params=new URLSearchParams(options);
+    const target=find(params.get('record'));
+    if(target?.category===key){
+      openLinkedRecord(target);
+      return;
+    }
     if(key==='members'){
       showMembers();
       const match=members.find(m=>m.slug===params.get('focus'));
@@ -275,7 +301,7 @@ function route(){
   }
   window.scrollTo({top:0,left:0,behavior:'instant'});
 }
-window.addEventListener('hashchange',()=>{route();if(!page.contains(document.activeElement))$('#content').focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{route();if(!details.open&&!page.contains(document.activeElement))$('#content').focus({preventScroll:true})});
 route();
 
 function showMatches(){
@@ -353,10 +379,6 @@ document.addEventListener('click',e=>{
  if(!e.composedPath().includes($('header'))&&$('#nav').classList.contains('open'))setMenu(false);
  if(btn?.hasAttribute('data-dismiss'))btn.closest('dialog').close();
  if(btn?.dataset.record)showDetails(btn.dataset.record);
- if(btn?.classList.contains('news-item')){
-   const next=btn.getAttribute('aria-expanded')==='false';
-   btn.setAttribute('aria-expanded',next);btn.nextElementSibling.hidden=!next;
- }
  if(a?.hash?.startsWith('#')&&a.getAttribute('href').startsWith('#')&&!a.classList.contains('skip')){
     if(finder.open)finder.close();
     if(details.open)details.close();
