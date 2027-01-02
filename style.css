@@ -137,7 +137,6 @@ footer .logo{color:#fff;font-size:1.4rem}
 .row p.secondary{color:#5e6b81;font-size:.94rem}
 .row .award-authors{font-weight:550;color:var(--ink)}
 .award-author{display:inline-block}
-.award-author span{font-weight:400;color:var(--muted)}
 .papers .found{justify-content:flex-start;flex-wrap:wrap;gap:6px 16px}
 .papers #reset{margin-left:auto}
 .author-key{font-size:.9rem}

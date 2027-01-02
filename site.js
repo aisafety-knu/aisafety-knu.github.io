@@ -158,11 +158,7 @@ function authorLine(paper){
   }).join(', ');
 }
 function awardAuthors(award){
-  const local=award.authorsKo?.split(/,\s*/)||[];
-  return award.authors.split(/,\s*/).map((name,i)=>{
-    const ko=local[i]?' <span lang="ko">('+esc(local[i])+')</span>':'';
-    return '<span class="award-author">'+workTitle(name)+ko+'</span>';
-  }).join(', ');
+  return award.authors.split(/,\s*/).map(name=>'<span class="award-author">'+esc(name)+'</span>').join(', ');
 }
 function renderRow(r){
   let info;
