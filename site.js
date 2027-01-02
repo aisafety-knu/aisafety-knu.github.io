@@ -14,21 +14,18 @@ const yearMonth=value=>value.slice(0,7).replace('-','.');
 const recordDate=r=>r.category==='projects'?yearMonth(r.date)+' – '+yearMonth(r.end):yearMonth(r.date);
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 $('#year').textContent=today.slice(0,4);
-const list=[];
+const byId=new Map();
 const fundingText=r=>r.fundingThousandKRW==null?'':r.fundingThousandKRW.toLocaleString('ko-KR')+'천원';
-function normalize(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ')}
 for(const [category,items] of Object.entries(records)){
   for(const item of items){
     item.category=category;
     if(category==='projects'&&!item.type)item.type=today>item.end?'Completed':today<item.date?'Upcoming':'Ongoing';
-    item.search=normalize([pages[category],item.title,item.searchTitle,item.keywords,item.authors,item.authorsKo,item.correspondingAuthors,item.role,item.type,item.index,item.scope,item.jurisdiction,item.work,item.institution,item.agency,item.fundingThousandKRW,fundingText(item),item.applicant,item.application,item.grant,item.venue,item.venueKo,item.detail,item.printISSN,item.onlineISSN,item.organizer,item.region,item.date,item.end,item.filed,item.doi].join(' '));
-    list.push(item);
+    byId.set(item.id,item);
   }
 }
-list.sort((a,b)=>b.date.localeCompare(a.date));
-const find=id=>list.find(r=>r.id===id);
-const matches=(r,term)=>normalize(term).trim().split(/ +/).every(t=>r.search.includes(t));
-const page=$('#page'),home=$('#home-view'),finder=$('#finder');
+const find=id=>byId.get(id);
+const page=$('#page'),home=$('#home-view');
+const newsPreviewCount=5;
 const news=[
  {id:'publication-47'},
  {id:'publication-48'},
@@ -79,7 +76,7 @@ function newsRows(){
     const label=(ko?domesticLabels:labels)[k];
     const stamp=yearMonth(r.date);
     const headline=story.headline||(ko?domesticHeadline(r):r.title);
-    return '<article lang="'+(ko?'ko':'en')+'"'+(i>=4?' hidden':'')+'>'+
+    return '<article lang="'+(ko?'ko':'en')+'"'+(i>=newsPreviewCount?' hidden':'')+'>'+
       '<a class="news-item" href="#'+k+'?record='+r.id+'">'+
       '<time datetime="'+r.date+'">'+stamp+'</time><span class="tag '+k+(k==='patents'&&r.type==='Granted'?' issued':'')+'">'+esc(newsBadge(r,label))+'</span>'+
       '<strong>'+esc(headline)+'</strong>'+svg('chevron')+'</a></article>';
@@ -90,7 +87,7 @@ $('#all-news').onclick=e=>{
   const b=e.currentTarget,open=b.getAttribute('aria-expanded')==='false';
   b.setAttribute('aria-expanded',open);
   b.innerHTML=(open?'Show less':'View all news')+svg(open?'chevron':'more');
-  all('#news-items article').slice(4).forEach(el=>el.hidden=!open);
+  all('#news-items article').slice(newsPreviewCount).forEach(el=>el.hidden=!open);
 };
 function setMenu(open){
   $('#nav').classList.toggle('open',open);
@@ -119,8 +116,6 @@ const researchers=[
 const members=[faculty,...researchers];
 for(const person of members){
   person.slug=person.name.toLowerCase().replaceAll(' ','-');
-  person.group=person===faculty?'Faculty':'Researchers';
-  person.search=normalize(['Members',person.group,person.name,person.nameKo,person.role,person.department,person.degree,person.email,person.bio].join(' '));
 }
 function showMembers(){
   page.innerHTML=header('members')+'<div class="wrap directory">'+
@@ -178,6 +173,11 @@ function renderRow(r){
     '<div class="side">'+status(r)+'<span class="record-date">'+recordDate(r)+'</span></div>'+
     '<div class="main-copy"><h3 id="title-'+r.id+'">'+workTitle(r.title)+'</h3>'+info+'</div></article>';
 }
+const relatedPapers={
+  deepfake:{label:'Deepfake Defense',ids:['publication-48','publication-4','publication-3','publication-2','publication-9','publication-7','publication-11']},
+  diffusion:{label:'Generative AI Security',ids:['publication-5','publication-13','publication-17']},
+  authentication:{label:'Privacy & Authentication',ids:['publication-47','publication-10','publication-14','publication-27','publication-29']}
+};
 function archive(key,params,linkedRecord){
   const data=records[key];
   const patents=key==='patents',projects=key==='projects';
@@ -185,14 +185,15 @@ function archive(key,params,linkedRecord){
   const type=options.includes(params.get('type'))?params.get('type'):options[0];
   let chosen=type,limit=10;
   const yearLabel=key==='projects'?'Start year':key==='patents'?'Filing or grant year':'Year';
-  page.innerHTML=header(key)+'<section class="archive wrap"><div class="toolbar"><div class="tabs" role="group" aria-label="Filter by type">'+options.map(t=>'<button class="tab" data-type="'+t+'" aria-pressed="'+(t===type)+'">'+(t==='Application'?'Applications':t)+'</button>').join('')+'</div><div class="filters"><label class="select"><select id="year-filter" aria-label="'+yearLabel+'"></select>'+svg('chevron')+'</label><label class="field">'+svg('search')+'<input type="search" id="keyword" aria-label="Search '+pages[key]+'" placeholder="Search '+(key==='projects'?'projects':key)+'" autocomplete="off"></label></div></div><div class="found"><span id="count" role="status"></span><button class="link" id="reset" hidden>Reset filters</button></div><div class="result-list"></div><button class="btn subtle" id="load">Show more</button></section>';
-  const query=$('#keyword'),year=$('#year-filter');
+  page.innerHTML=header(key)+'<section class="archive wrap"><div class="toolbar"><div class="tabs" role="group" aria-label="Filter by type">'+options.map(t=>'<button class="tab" data-type="'+t+'" aria-pressed="'+(t===type)+'">'+(t==='Application'?'Applications':t)+'</button>').join('')+'</div><label class="select"><select id="year-filter" aria-label="'+yearLabel+'"></select>'+svg('chevron')+'</label></div><div class="found"><span id="count" role="status"></span><button class="link" id="reset" hidden>Reset filters</button></div><div class="result-list"></div><button class="btn subtle" id="load">Show more</button></section>';
+  const year=$('#year-filter');
   if(key==='awards'&&options.length===2){
     $('.tabs').remove();
     $('.toolbar').prepend($('.found'));
     $('.archive').classList.add('award-list');
   }
   const papers=key==='publications';
+  let area=papers&&Object.hasOwn(relatedPapers,params.get('area'))?params.get('area'):'';
   const groups=()=>patents?patentStatuses:papers?publicationGroups[chosen]||[]:[];
   const initialGroup=params.get('group')||(patents?params.get('type'):'');
   let sub=groups().includes(initialGroup)?initialGroup:'';
@@ -205,7 +206,7 @@ function archive(key,params,linkedRecord){
     $('.toolbar').insertAdjacentHTML('afterend','<div id="subgroups" role="group" aria-label="'+(patents?'Patent status':'Publication category')+'" hidden></div>');
   }
   function drawFilters(selectedYear=year.value){
-    const rows=papers&&chosen==='Conference'?data.filter(r=>r.type==='Conference'):data;
+    const rows=data.filter(r=>(!area||relatedPapers[area].ids.includes(r.id))&&(!papers||chosen!=='Conference'||r.type==='Conference'));
     const years=[...new Set(rows.map(r=>r.date.slice(0,4)))];
     year.replaceChildren(new Option('All years',''),...years.map(y=>new Option(y,y)));
     if(years.includes(selectedYear))year.value=selectedYear;
@@ -215,14 +216,11 @@ function archive(key,params,linkedRecord){
     panel.innerHTML=['',...groups()].map(v=>'<button class="subtab" data-group="'+v+'" aria-pressed="'+(v===sub)+'">'+(v==='Application'?'Applications':v||(patents?'All statuses':'All'))+'</button>').join('');
     panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{sub=b.dataset.group;refresh()});
   }
-  if(papers)query.placeholder='Search papers';
-  if(matchMedia('(max-width: 420px)').matches)query.placeholder='Search';
-  query.value=params.get('q')||'';
   function refresh(more=false,initialRecord){
     if(!more)limit=10;
-    const q=query.value.trim();
     const filtered=data.filter(r=>{
-      if(!r.date.startsWith(year.value)||!matches(r,q))return false;
+      if(!r.date.startsWith(year.value))return false;
+      if(area&&!relatedPapers[area].ids.includes(r.id))return false;
       if(patents)return (chosen==='All'||r.jurisdiction===chosen)&&(!sub||sub===r.type);
       if(chosen==='All')return true;
       if(!papers)return chosen===r.type;
@@ -230,7 +228,7 @@ function archive(key,params,linkedRecord){
       return groups().includes(group)&&(!sub||sub===group);
     });
     const url=new URLSearchParams();
-    if(q)url.set('q',q);
+    if(area)url.set('area',area);
     if(chosen!=='All')url.set('type',chosen);
     if(sub)url.set('group',sub);
     if(year.value)url.set('year',year.value);
@@ -239,20 +237,20 @@ function archive(key,params,linkedRecord){
     all('.subtab').forEach(t=>t.setAttribute('aria-pressed',sub===t.dataset.group));
     const n=filtered.length;
     if(initialRecord)limit=Math.max(limit,10*Math.ceil((filtered.indexOf(initialRecord)+1)/10));
-    $('#count').textContent=n+' '+(n===1?'result':'results');
-    $('#reset').hidden=projects ? !q&&!year.value : !url.size;
+    $('#count').textContent=n+' '+(n===1?'result':'results')+(area?' · '+relatedPapers[area].label:'');
+    $('#reset').hidden=projects ? !year.value : !url.size;
     $('#load').hidden=limit>=n;
-    $('.result-list').innerHTML=n?filtered.slice(0,limit).map(renderRow).join(''):'<div class="empty">'+svg('search')+'<h3>No matching results</h3><p>Try another keyword or reset the filters.</p></div>';
+    $('.result-list').innerHTML=n?filtered.slice(0,limit).map(renderRow).join(''):'<div class="empty"><h3>No matching results</h3><p>Try a different year or reset the filters.</p></div>';
     if(papers)all('.author-key').forEach(note=>note.hidden=!n);
     if(more)all('.result-list .row')[limit-10]?.focus({preventScroll:true});
   }
   $('#load').onclick=()=>{limit+=10;refresh(true)};
   $('#reset').onclick=()=>{
-    year.value='';query.value='';sub='';
+    year.value='';area='';sub='';
     if(!projects)chosen=options[0];
-    drawFilters();refresh();query.focus();
+    drawFilters();refresh();year.focus();
   };
-  query.oninput=year.onchange=()=>refresh();
+  year.onchange=()=>refresh();
   all('.tab').forEach(b=>b.onclick=()=>{chosen=b.dataset.type;if(!patents)sub='';drawFilters();refresh()});
   drawFilters(params.get('year'));
   refresh(false,linkedRecord);
@@ -283,7 +281,6 @@ function route(){
   page.hidden=isHome;
   page.replaceChildren();
   setMenu(false);
-  if(finder.open)finder.close();
   document.title=isHome?'AISafetyLab | Kongju National University':pages[key]+' | AISafetyLab';
   all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!isHome){
@@ -312,42 +309,14 @@ function route(){
 window.addEventListener('hashchange',()=>{route();if(!page.contains(document.activeElement))$('#content').focus({preventScroll:true})});
 route();
 
-function showMatches(){
- const q=$('#query').value.trim();
- const hits=list.filter(r=>matches(r,q));
- const people=members.filter(person=>matches(person,q));
- const total=people.length+hits.length;
- $('#matches').innerHTML=!q?'<p>Browse by section</p><div class="quicklinks">'+Object.entries(pages).map(([key,title])=>'<a href="#'+key+'">'+title+'</a>').join('')+'</div>':
- '<p role="status">'+(total?total+(total===1?' result':' results'):'No matching results. Try a different topic or name.')+'</p>'+
- people.map(person=>'<a class="hit" href="#members?focus='+person.slug+'"><small>'+person.group+' · '+esc(person.role)+'</small>'+esc(person.name)+'</a>').join('')+
- hits.map(r=>'<a class="hit" href="#'+r.category+'?record='+r.id+'"><small>'+(r.category==='publications'?classification(r):r.jurisdiction?r.jurisdiction+' Patent':pages[r.category])+' · '+recordDate(r)+'</small>'+workTitle(r.title)+(r.work?' — '+workTitle(r.work):'')+'</a>').join('');
- $('#matches').scrollTop=0;
-}
-function openSearch(){
-  setMenu(false);$('#query').value='';showMatches();
-  finder.showModal();$('#query').focus();
-}
-$('#query').oninput=showMatches;
-$('#open-search').onclick=openSearch;
 document.addEventListener('click',e=>{
- const btn=e.target.closest('button');
  const a=e.target.closest('a');
  if(!e.composedPath().includes($('header'))&&$('#nav').classList.contains('open'))setMenu(false);
- if(btn?.hasAttribute('data-dismiss'))btn.closest('dialog').close();
  if(a?.hash?.startsWith('#')&&a.getAttribute('href').startsWith('#')&&!a.classList.contains('skip')){
-    if(finder.open)finder.close();
     setMenu(false);
     if(a.hash===location.hash){e.preventDefault();route()}
- }
- if(e.target.tagName==='DIALOG'){
-  const b=e.target.getBoundingClientRect();
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close();
  }
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#nav').classList.contains('open')){setMenu(false);$('#hamburger').focus()}
- if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!finder.open&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){
-   e.preventDefault();openSearch();
- }
 });
-
