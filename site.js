@@ -157,6 +157,13 @@ function authorLine(paper){
     return marks?'<span class="marked-author">'+workTitle(name)+marks+'</span>':workTitle(name);
   }).join(', ');
 }
+function awardAuthors(award){
+  const local=award.authorsKo?.split(/,\s*/)||[];
+  return award.authors.split(/,\s*/).map((name,i)=>{
+    const ko=local[i]?' <span lang="ko">('+esc(local[i])+')</span>':'';
+    return '<span class="award-author">'+workTitle(name)+ko+'</span>';
+  }).join(', ');
+}
 function renderRow(r){
   let info;
   if(r.category==='publications'){
@@ -168,7 +175,8 @@ function renderRow(r){
     const region=r.region==='International (PCT)'?'PCT':r.region;
     info='<p>'+workTitle(r.authors)+'</p><p class="secondary">'+esc([r.jurisdiction,region,r.grant||r.application].join(' · '))+'</p>';
   }else{
-    info='<p>'+workTitle(r.work)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>';
+    info=(r.authors?'<p class="award-authors">'+awardAuthors(r)+'</p>':'')+
+      '<p>'+workTitle(r.work)+'</p><p class="secondary">'+workTitle(r.venue)+'</p>';
   }
   return '<article class="row" id="'+r.id+'" tabindex="-1" aria-labelledby="title-'+r.id+'">'+
     '<div class="side">'+status(r)+'<span class="record-date">'+recordDate(r)+'</span></div>'+

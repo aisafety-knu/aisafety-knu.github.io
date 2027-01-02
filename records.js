@@ -433,7 +433,8 @@ const records = {
       "type": "Award",
       "searchTitle": "FoundDef: Active Defense Against Deepfake Face Swaps Using Frozen Pretrained Encoders",
       "paper": "publication-2",
-      "keywords": "KIISC President’s Award KIISC Winter Conference (CISC-W 2026) Korea Institute of Information Security and Cryptology"
+      "keywords": "KIISC President’s Award KIISC Winter Conference (CISC-W 2026) Korea Institute of Information Security and Cryptology",
+      "authorsKo": "유하늘, 류권상"
     },
     {
       "id": "award-6",
@@ -447,7 +448,8 @@ const records = {
       "type": "Award",
       "searchTitle": "Active Defense Against Deepfake Face Swaps Through Optimized Perturbation of Identity Features",
       "paper": "publication-9",
-      "keywords": "Encouragement Award KIISC Chungcheong Chapter Conference 2026 Korea Institute of Information Security and Cryptology"
+      "keywords": "Encouragement Award KIISC Chungcheong Chapter Conference 2026 Korea Institute of Information Security and Cryptology",
+      "authorsKo": "유하늘, 류권상"
     },
     {
       "id": "award-5",
@@ -461,7 +463,8 @@ const records = {
       "type": "Award",
       "searchTitle": "How Training Domain Composition Affects the Generalization of AI-Generated Image Detection",
       "paper": "publication-15",
-      "keywords": "KIISC President’s Award KIISC Summer Conference (CISC-S 2026) Korea Institute of Information Security and Cryptology"
+      "keywords": "KIISC President’s Award KIISC Summer Conference (CISC-S 2026) Korea Institute of Information Security and Cryptology",
+      "authorsKo": "강현성, 윤태준, 이재웅, 류권상"
     }
   ],
   "publications": [
